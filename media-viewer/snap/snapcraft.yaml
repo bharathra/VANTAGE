@@ -1,0 +1,49 @@
+name: vantage
+base: core22
+version: '1.0'
+summary: A minimalist frameless media viewer.
+description: Vantage is a sleek, frameless PyQt6 media viewer with responsive zone-based controls.
+
+grade: stable
+confinement: strict
+
+apps:
+  vantage:
+    command: bin/vantage
+    extensions: [gnome]
+    plugs:
+      - home
+      - removable-media
+      - opengl
+      - audio-playback
+      - mount-observe
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+    environment:
+      QT_QPA_PLATFORM: xcb
+      PYTHONPATH: $SNAP/usr/lib/python3/dist-packages:$SNAP/lib/python3.10/site-packages
+      # Ensure Qt multimedia can find plugins if shipped by the system
+      QT_PLUGIN_PATH: $SNAP/usr/lib/$CRAFT_ARCH_TRIPLET/qt6/plugins:$QT_PLUGIN_PATH
+
+parts:
+  vantage:
+    plugin: python
+    source: .
+    python-packages:
+      - PyQt6
+    stage-packages:
+      - libxcb-cursor0
+      - libasound2
+      - libnss3
+      - gstreamer1.0-plugins-base
+      - gstreamer1.0-plugins-good
+      - gstreamer1.0-plugins-bad
+      - gstreamer1.0-plugins-ugly
+      - gstreamer1.0-libav
+      - gstreamer1.0-alsa
+      - gstreamer1.0-pulseaudio
+      - libavcodec58
+      - libavformat58
+      - libswscale5

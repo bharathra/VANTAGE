@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Vantage
+Comment=A minimalist frameless media viewer
+Exec=vantage %f
+Icon=${SNAP}/meta/gui/vantage.png
+Terminal=false
+Type=Application
+Categories=Graphics;Video;AudioVideo;Viewer;
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/avif;image/heic;image/tiff;image/bmp;video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/quicktime;video/ogg;
